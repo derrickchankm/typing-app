@@ -102,8 +102,15 @@
       </div>
     </section>
 
-    <!-- Step 2: Practice Section -->
-    <section class="card">
+    <!-- 🎮 Optional Practice Mode Toggle Button -->
+    <div style="text-align: center; margin: 18px 0 24px;">
+      <button id="togglePracticeBtn" class="toggle-practice-btn" title="切換顯示鍵盤打字練習區">
+        <span>🎮</span> <span id="togglePracticeText">展開鍵盤敲打練習 ▾</span>
+      </button>
+    </div>
+
+    <!-- Step 2: Practice Section (Default Hidden) -->
+    <section class="card" id="practiceSection" style="display: none;">
       <div class="card-title">
         <span>2. 英文鍵盤即時敲打練習 (打啱碼即出中文字)</span>
       </div>
@@ -137,8 +144,8 @@
       </div>
     </section>
 
-    <!-- Step 3: Breakdown Section -->
-    <section class="card">
+    <!-- Step 3: Breakdown Section (Default Hidden) -->
+    <section class="card" id="breakdownSection" style="display: none;">
       <div class="card-title">
         <span>3. 整句倉頡拆碼清單（點擊任何一個字可跳轉練習）</span>
       </div>

@@ -213,6 +213,12 @@ const allCodesList = document.getElementById('allCodesList');
 const allCodesPureText = document.getElementById('allCodesPureText');
 const copyAllCodesBtn = document.getElementById('copyAllCodesBtn');
 const copyAllFullBtn = document.getElementById('copyAllFullBtn');
+
+// Optional Practice Mode Elements
+const togglePracticeBtn = document.getElementById('togglePracticeBtn');
+const togglePracticeText = document.getElementById('togglePracticeText');
+const practiceSection = document.getElementById('practiceSection');
+const breakdownSection = document.getElementById('breakdownSection');
 const viewCompareBtn = document.getElementById('viewCompareBtn');
 
 // Initialize On-screen Keyboard
@@ -793,6 +799,20 @@ if (copyAllFullBtn) {
       copyAllFullBtn.textContent = '✅ 已複製字與碼！';
       setTimeout(() => copyAllFullBtn.textContent = '📋 複製字與碼', 1500);
     });
+  });
+}
+
+// Toggle Practice Mode Visibility
+if (togglePracticeBtn) {
+  let isPracticeVisible = false;
+  togglePracticeBtn.addEventListener('click', () => {
+    isPracticeVisible = !isPracticeVisible;
+    if (practiceSection) practiceSection.style.display = isPracticeVisible ? 'block' : 'none';
+    if (breakdownSection) breakdownSection.style.display = isPracticeVisible ? 'block' : 'none';
+    togglePracticeBtn.classList.toggle('active', isPracticeVisible);
+    if (togglePracticeText) {
+      togglePracticeText.textContent = isPracticeVisible ? '收起鍵盤練習模式 ▴' : '展開鍵盤敲打練習 ▾';
+    }
   });
 }
 
