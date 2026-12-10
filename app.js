@@ -467,6 +467,13 @@ function renderAllCodesBox() {
 
   const chineseItems = state.items.filter(it => it.isChinese);
   const modeName = state.inputMode === 'sucheng' ? '速成' : state.inputMode === 'pinyin' ? '拼音' : '倉頡';
+  const modeDisplayTitle = state.inputMode === 'cangjie'
+    ? (state.cjVersion === 'cj5' ? '倉頡 (五代)' : '倉頡 (三代)')
+    : modeName;
+
+  if (allCodesTitleText) {
+    allCodesTitleText.textContent = `⚡ ${modeDisplayTitle}`;
+  }
 
   if (chineseItems.length === 0) {
     if (allCodesSummary) allCodesSummary.textContent = '';
@@ -474,12 +481,8 @@ function renderAllCodesBox() {
     return;
   }
 
-  if (allCodesTitleText) {
-    allCodesTitleText.textContent = `⚡ ${modeName}`;
-  }
-
   if (allCodesSummary) {
-    allCodesSummary.textContent = `（共 ${chineseItems.length} 個字 • ${modeName}模式）`;
+    allCodesSummary.textContent = `（共 ${chineseItems.length} 個字 • ${modeDisplayTitle}模式）`;
   }
 
   const pureCodeList = [];
@@ -634,10 +637,12 @@ function switchInputMode(mode, isCompare = false) {
   });
 
   // Toggle cjVersion visibility for Cangjie and Sucheng
-  if (state.inputMode === 'pinyin') {
-    cjVersionToggle.style.display = 'none';
-  } else {
-    cjVersionToggle.style.display = 'inline-flex';
+  if (cjVersionToggle) {
+    if (state.inputMode === 'pinyin') {
+      cjVersionToggle.style.display = 'none';
+    } else {
+      cjVersionToggle.style.display = 'inline-flex';
+    }
   }
 
   renderVirtualKeyboard();
