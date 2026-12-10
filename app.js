@@ -450,7 +450,7 @@ function renderAllCodesBox() {
   if (!allCodesPureText) return;
 
   const chineseItems = state.items.filter(it => it.isChinese);
-  const modeName = state.inputMode === 'sucheng' ? '速成' : state.inputMode === 'pinyin' ? '漢語拼音' : '倉頡';
+  const modeName = state.inputMode === 'sucheng' ? '速成' : state.inputMode === 'pinyin' ? '拼音' : '倉頡';
 
   if (chineseItems.length === 0) {
     if (allCodesSummary) allCodesSummary.textContent = '';
@@ -459,7 +459,7 @@ function renderAllCodesBox() {
   }
 
   if (allCodesTitleText) {
-    allCodesTitleText.textContent = `⚡ ${modeName}即時速查`;
+    allCodesTitleText.textContent = `⚡ ${modeName}`;
   }
 
   if (allCodesSummary) {

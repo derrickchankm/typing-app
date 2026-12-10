@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cangjie-typer-v6';
+const CACHE_NAME = 'cangjie-typer-v7';
 const ASSETS = [
   './',
   './index.html',
