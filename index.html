@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文打字助手 - 倉頡・速成・拼音即時練習</title>
+  
+  <!-- PWA & iOS Safari Settings -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="打字助手">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo-icon">字</div>
+        <div class="brand-text">
+          <h1>中文打字助手 (Typing Master)</h1>
+          <p>零基礎學打字 • 倉頡 / 速成 / 拼音 三合一 • 語音/文字查碼練習</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button id="cjVersionToggle" class="toggle-btn" title="切換倉頡/速成版本">📚 倉頡三代 (Windows)</button>
+        <button id="soundToggle" class="toggle-btn active" title="開關打字音效">🔊 音效: 開</button>
+        <button id="openGuideBtn" class="toggle-btn" title="查看字根與拼音速查表">❓ 輸入法速查表</button>
+      </div>
+    </header>
+
+    <!-- 🌟 主輸入法切換 Tab Bar -->
+    <div class="mode-selector-bar">
+      <button class="mode-tab active" data-mode="pinyin">
+        <span class="mode-icon">🔤</span> 漢語拼音 (Pinyin)
+      </button>
+      <button class="mode-tab" data-mode="cangjie">
+        <span class="mode-icon">🏛️</span> 倉頡輸入法
+      </button>
+      <button class="mode-tab" data-mode="sucheng">
+        <span class="mode-icon">⚡</span> 速成 / 簡易 (首尾兩碼)
+      </button>
+    </div>
+
+    <!-- Step 1: Input Section -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. 講出或輸入你想打的中文字句</span>
+      </div>
+      
+      <div class="input-controls">
+        <button id="voiceBtn" class="voice-btn">
+          <span>🎙️</span> 語音輸入 (講中文)
+        </button>
+        <select id="voiceLang" class="lang-select" title="選擇語音識別語言">
+          <option value="zh-HK" selected>粵語 (廣東話)</option>
+          <option value="zh-TW">國語 (普通話/台灣)</option>
+        </select>
+      </div>
+
+      <textarea id="textInput" class="text-input-box" placeholder="講嘢或者直接喺度貼上一大串中文字（例如：你好、食咗飯未、天下為公）..."></textarea>
+
+      <!-- 🌟 一次過顯示所有編碼的速查 Box -->
+      <div id="allCodesBox" class="all-codes-box">
+        <div class="all-codes-header">
+          <div class="all-codes-title">
+            <span id="allCodesTitleText">⚡ 輸入法全碼即時速查</span>
+            <span id="allCodesSummary" class="all-codes-summary"></span>
+          </div>
+          <div class="all-codes-actions">
+            <button id="copyAllCodesBtn" class="mini-copy-btn" title="複製所有純英文按鍵碼">📋 複製純英文碼</button>
+            <button id="copyAllFullBtn" class="mini-copy-btn" title="複製中文連同編碼">📋 複製字與碼</button>
+          </div>
+        </div>
+
+        <!-- 🌟 直接切換顯示模式：漢語拼音 / 倉頡 / 速成 / 三法並列 -->
+        <div class="all-codes-methods-bar">
+          <button class="method-sub-btn active" data-method="pinyin">🔤 漢語拼音 (Pinyin)</button>
+          <button class="method-sub-btn" data-method="cangjie">🏛️ 倉頡全碼</button>
+          <button class="method-sub-btn" data-method="sucheng">⚡ 速成 (首尾碼)</button>
+          <button class="method-sub-btn" data-method="all">📋 三法並列對照</button>
+        </div>
+
+        <!-- 圖像化字形與字根膠囊列表 -->
+        <div id="allCodesList" class="all-codes-list"></div>
+        <!-- 純文字一行流（方便一次過睇晒、複製） -->
+        <div id="allCodesPureText" class="all-codes-pure-text"></div>
+      </div>
+
+      <div class="preset-row">
+        <span class="preset-label">快速試玩範例：</span>
+        <button class="chip" data-text="你好世界">你好世界</button>
+        <button class="chip" data-text="食飯未呀">食飯未呀</button>
+        <button class="chip" data-text="學倉頡好簡單">學倉頡好簡單</button>
+        <button class="chip" data-text="天下為公">天下為公</button>
+        <button class="chip" data-text="春眠不覺曉">春眠不覺曉</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Practice Section -->
+    <section class="card">
+      <div class="card-title">
+        <span>2. 英文鍵盤即時敲打練習 (打啱碼即出中文字)</span>
+      </div>
+
+      <div class="practice-container">
+        <!-- Giant Target Character -->
+        <div id="targetChar" class="target-char-display">字</div>
+        <div id="charCounter" class="char-counter">載入中...</div>
+        
+        <div class="progress-bar-container">
+          <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+
+        <!-- Code slots for the character -->
+        <div id="codeSlots" class="code-slots"></div>
+
+        <!-- Hint message -->
+        <div id="instructionHint" class="instruction-hint">請按下提示的英文鍵</div>
+
+        <!-- Virtual Keyboard -->
+        <div id="keyboardContainer" class="virtual-keyboard"></div>
+
+        <!-- Live Typed Sentence -->
+        <div class="typed-output-card">
+          <div class="typed-header">
+            <span>已成功打出的中文字句：</span>
+            <button id="copyTypedBtn" class="chip" style="margin:0;">📋 複製</button>
+          </div>
+          <div id="typedText" class="typed-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Breakdown Section -->
+    <section class="card">
+      <div class="card-title">
+        <span>3. 整句倉頡拆碼清單（點擊任何一個字可跳轉練習）</span>
+      </div>
+      <div id="breakdownGrid" class="breakdown-grid"></div>
+    </section>
+  </div>
+
+  <!-- Beginner Guide Modal -->
+  <div id="guideModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 style="font-size:1.2rem;">新手必讀：24 個倉頡字母分類口訣</h2>
+        <button id="closeGuideBtn" class="close-modal">&times;</button>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;">
+        倉頡將中文字拆解成 24 個基本字根，分佈在英文鍵盤 A-Y 上（X 為難字，Z 為重字）。初學者只要認識這四大類別就可以輕鬆上手：
+      </p>
+
+      <div class="radical-legend">
+        <!-- 哲理類 -->
+        <div class="legend-group">
+          <div class="legend-title cat-phil">🔵 哲理類 (A - G)</div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;">日 月 金 木 水 火 土（自然哲學元素）</p>
+          <div class="legend-keys">
+            <span class="legend-key-badge"><strong>A</strong> 日</span>
+            <span class="legend-key-badge"><strong>B</strong> 月</span>
+            <span class="legend-key-badge"><strong>C</strong> 金</span>
+            <span class="legend-key-badge"><strong>D</strong> 木</span>
+            <span class="legend-key-badge"><strong>E</strong> 水</span>
+            <span class="legend-key-badge"><strong>F</strong> 火</span>
+            <span class="legend-key-badge"><strong>G</strong> 土</span>
+          </div>
+        </div>
+
+        <!-- 筆畫類 -->
+        <div class="legend-group">
+          <div class="legend-title cat-stroke">🟣 筆畫類 (H - M)</div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;">竹 戈 十 大 中 一（基本筆劃與字形）</p>
+          <div class="legend-keys">
+            <span class="legend-key-badge"><strong>H</strong> 竹 (丿)</span>
+            <span class="legend-key-badge"><strong>I</strong> 戈 (丶)</span>
+            <span class="legend-key-badge"><strong>J</strong> 十 (十)</span>
+            <span class="legend-key-badge"><strong>K</strong> 大 (大)</span>
+            <span class="legend-key-badge"><strong>L</strong> 中 (丨)</span>
+            <span class="legend-key-badge"><strong>M</strong> 一 (一)</span>
+          </div>
+        </div>
+
+        <!-- 人身類 -->
+        <div class="legend-group">
+          <div class="legend-title cat-body">🔴 人身類 (N - Q)</div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;">弓 人 心 手（人體與肢體活動）</p>
+          <div class="legend-keys">
+            <span class="legend-key-badge"><strong>N</strong> 弓</span>
+            <span class="legend-key-badge"><strong>O</strong> 人</span>
+            <span class="legend-key-badge"><strong>P</strong> 心</span>
+            <span class="legend-key-badge"><strong>Q</strong> 手</span>
+          </div>
+        </div>
+
+        <!-- 字形類 -->
+        <div class="legend-group">
+          <div class="legend-title cat-shape">🟢 字形類 (R - Y)</div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;">口 尸 廿 山 女 田 卜（物體字形）</p>
+          <div class="legend-keys">
+            <span class="legend-key-badge"><strong>R</strong> 口</span>
+            <span class="legend-key-badge"><strong>S</strong> 尸</span>
+            <span class="legend-key-badge"><strong>T</strong> 廿</span>
+            <span class="legend-key-badge"><strong>U</strong> 山</span>
+            <span class="legend-key-badge"><strong>V</strong> 女</span>
+            <span class="legend-key-badge"><strong>W</strong> 田</span>
+            <span class="legend-key-badge"><strong>Y</strong> 卜</span>
+          </div>
+        </div>
+
+        <!-- 特殊類 -->
+        <div class="legend-group" style="grid-column: 1 / -1;">
+          <div class="legend-title cat-spec">🟠 特殊鍵 (X / Z)</div>
+          <div class="legend-keys">
+            <span class="legend-key-badge"><strong>X</strong> 難 (筆劃繁雜難以拆解之部分)</span>
+            <span class="legend-key-badge"><strong>Z</strong> 重 (複合字形或特殊輔助)</span>
+          </div>
+        </div>
+
+        <!-- 速成說明 -->
+        <div class="legend-group" style="grid-column: 1 / -1; border-color: rgba(56, 189, 248, 0.4);">
+          <div class="legend-title" style="color:var(--accent);">⚡ 什麼是速成輸入法？（極速上手）</div>
+          <p style="font-size:0.85rem;color:var(--text-main);line-height:1.6;">
+            速成（又名簡易輸入法）是倉頡的精簡版！<strong>任何中文字只取倉頡的「第一碼（首碼）」和「最後一碼（尾碼）」</strong>。<br>
+            例如：「<strong>你</strong>」倉頡是 <code>ONF (人弓火)</code>，速成只需打首碼 <strong>O</strong> 和尾碼 <strong>F</strong> <code>(人火)</code>！<br>
+            對於初學者來說，完全不需要記中間複雜的字形，打首尾兩鍵即完成，非常容易學！
+          </p>
+        </div>
+
+        <!-- 拼音說明 -->
+        <div class="legend-group" style="grid-column: 1 / -1; border-color: rgba(16, 185, 129, 0.4);">
+          <div class="legend-title" style="color:var(--success);">🔤 什麼是漢語拼音？</div>
+          <p style="font-size:0.85rem;color:var(--text-main);line-height:1.6;">
+            拼音使用標準 26 個英文字母組合出漢字的讀音（聲母 + 韻母）。<br>
+            例如：「<strong>你</strong>」讀作 <code>nǐ</code>，鍵盤敲打 <strong>n</strong> 和 <strong>i</strong> 即可出字。<br>
+            本工具練習模式下會直接引導你敲打對應英文字母，並附帶聲調標註！
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Dictionary Data -->
+  <script src="dict_bundle.js"></script>
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+  
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('PWA ServiceWorker registered!'))
+          .catch(err => console.log('PWA ServiceWorker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
