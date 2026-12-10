@@ -37,7 +37,7 @@ const KEYBOARD_LAYOUT = [
 
 // App State
 const state = {
-  inputMode: 'pinyin', // 'pinyin' | 'cangjie' | 'sucheng'
+  inputMode: 'cangjie', // 'cangjie' | 'sucheng'
   cjVersion: 'cj3',     // 'cj3' | 'cj5'
   soundEnabled: true,
   isCompareView: false,
@@ -459,18 +459,14 @@ function renderAllCodesBox() {
   }
 
   if (allCodesTitleText) {
-    if (state.isCompareView) {
-      allCodesTitleText.textContent = '⚡ 三種輸入法綜合並列速查';
-    } else if (state.inputMode === 'pinyin') {
-      allCodesTitleText.textContent = '⚡ 漢語拼音全碼即時速查';
-    } else if (state.inputMode === 'sucheng') {
+    if (state.inputMode === 'sucheng') {
       allCodesTitleText.textContent = '⚡ 速成全碼即時速查';
     } else {
       allCodesTitleText.textContent = '⚡ 倉頡全碼即時速查';
     }
   }
 
-  const modeName = state.inputMode === 'sucheng' ? '速成' : state.inputMode === 'pinyin' ? '漢語拼音' : '倉頡';
+  const modeName = state.inputMode === 'sucheng' ? '速成' : '倉頡';
   if (allCodesSummary) {
     allCodesSummary.textContent = `（共 ${chineseItems.length} 個字 • ${modeName}模式）`;
   }
@@ -545,12 +541,7 @@ function renderAllCodesBox() {
   });
 
   if (allCodesPureText) {
-    if (state.inputMode === 'pinyin') {
-      const tones = chineseItems.map(it => it.pinyin.tone).join(' ');
-      allCodesPureText.innerHTML = `<strong>漢語拼音英文按鍵：</strong> <span style="color:#34d399;font-weight:700;">${pureCodeList.join(' ')}</span> &nbsp;|&nbsp; <strong>讀音標註：</strong> <span style="color:#e2e8f0;">${tones}</span>`;
-    } else {
-      allCodesPureText.innerHTML = `<strong>${modeName}純英文碼：</strong> ${pureCodeList.join(' ')}`;
-    }
+    allCodesPureText.innerHTML = `<strong>${modeName}純英文碼：</strong> <span style="color:var(--accent);font-weight:700;">${pureCodeList.join(' ')}</span>`;
   }
 }
 
@@ -838,7 +829,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 // Initial Setup
-switchInputMode('pinyin', false);
+switchInputMode('cangjie', false);
 setupSpeechRecognition();
 
 // Initial demo sentence

@@ -24,23 +24,20 @@
         <div class="logo-icon">字</div>
         <div class="brand-text">
           <h1>中文打字助手 (Typing Master)</h1>
-          <p>零基礎學打字 • 倉頡 / 速成 / 拼音 三合一 • 語音/文字查碼練習</p>
+          <p>零基礎學打字 • 倉頡 / 速成 雙模式 • 語音/文字查碼速查</p>
         </div>
       </div>
       <div class="header-controls">
         <button id="cjVersionToggle" class="toggle-btn" title="切換倉頡/速成版本">📚 倉頡三代 (Windows)</button>
         <button id="soundToggle" class="toggle-btn active" title="開關打字音效">🔊 音效: 開</button>
-        <button id="openGuideBtn" class="toggle-btn" title="查看字根與拼音速查表">❓ 輸入法速查表</button>
+        <button id="openGuideBtn" class="toggle-btn" title="查看24倉頡字根表">❓ 倉頡字根表</button>
       </div>
     </header>
 
     <!-- 🌟 主輸入法切換 Tab Bar -->
     <div class="mode-selector-bar">
-      <button class="mode-tab active" data-mode="pinyin">
-        <span class="mode-icon">🔤</span> 漢語拼音 (Pinyin)
-      </button>
-      <button class="mode-tab" data-mode="cangjie">
-        <span class="mode-icon">🏛️</span> 倉頡輸入法
+      <button class="mode-tab active" data-mode="cangjie">
+        <span class="mode-icon">🏛️</span> 倉頡輸入法 (全碼)
       </button>
       <button class="mode-tab" data-mode="sucheng">
         <span class="mode-icon">⚡</span> 速成 / 簡易 (首尾兩碼)
@@ -78,27 +75,16 @@
           </div>
         </div>
 
-        <!-- 🌟 直接切換顯示模式：漢語拼音 / 倉頡 / 速成 / 三法並列 -->
+        <!-- 🌟 直接切換顯示模式：倉頡 / 速成 -->
         <div class="all-codes-methods-bar">
-          <button class="method-sub-btn active" data-method="pinyin">🔤 漢語拼音 (Pinyin)</button>
-          <button class="method-sub-btn" data-method="cangjie">🏛️ 倉頡全碼</button>
+          <button class="method-sub-btn active" data-method="cangjie">🏛️ 倉頡全碼</button>
           <button class="method-sub-btn" data-method="sucheng">⚡ 速成 (首尾碼)</button>
-          <button class="method-sub-btn" data-method="all">📋 三法並列對照</button>
         </div>
 
         <!-- 圖像化字形與字根膠囊列表 -->
         <div id="allCodesList" class="all-codes-list"></div>
         <!-- 純文字一行流（方便一次過睇晒、複製） -->
         <div id="allCodesPureText" class="all-codes-pure-text"></div>
-      </div>
-
-      <div class="preset-row">
-        <span class="preset-label">快速試玩範例：</span>
-        <button class="chip" data-text="你好世界">你好世界</button>
-        <button class="chip" data-text="食飯未呀">食飯未呀</button>
-        <button class="chip" data-text="學倉頡好簡單">學倉頡好簡單</button>
-        <button class="chip" data-text="天下為公">天下為公</button>
-        <button class="chip" data-text="春眠不覺曉">春眠不覺曉</button>
       </div>
     </section>
 
