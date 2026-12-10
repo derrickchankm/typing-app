@@ -622,6 +622,15 @@ function switchInputMode(mode, isCompare = false) {
   state.isCompareView = isCompare;
   state.currentKeyIndex = 0;
 
+  // Immediately update All Codes Title
+  const modeName = state.inputMode === 'sucheng' ? '速成' : state.inputMode === 'pinyin' ? '拼音' : '倉頡';
+  const modeDisplayTitle = state.inputMode === 'cangjie'
+    ? (state.cjVersion === 'cj5' ? '倉頡 (五代)' : '倉頡 (三代)')
+    : modeName;
+  if (allCodesTitleText) {
+    allCodesTitleText.textContent = `⚡ ${modeDisplayTitle}`;
+  }
+
   // Sync top tabs
   document.querySelectorAll('.mode-tab').forEach(t => {
     t.classList.toggle('active', !isCompare && t.dataset.mode === mode);
