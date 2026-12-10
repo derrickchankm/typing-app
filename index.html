@@ -27,8 +27,14 @@
     <header>
       <div class="brand">
         <div class="brand-text">
-          <h1>中文輸入法助手</h1>
+          <h1>中文輸入法</h1>
         </div>
+      </div>
+      <!-- 🌟 輸入法切換按鈕條（標題最右邊） -->
+      <div class="mode-selector-bar">
+        <button class="mode-tab active" data-mode="cangjie">倉頡</button>
+        <button class="mode-tab" data-mode="sucheng">速成</button>
+        <button class="mode-tab" data-mode="pinyin">拼音</button>
       </div>
     </header>
 
@@ -48,13 +54,6 @@
       </div>
 
       <textarea id="textInput" class="text-input-box" placeholder="在此輸入...."></textarea>
-
-      <!-- 🌟 輸入法切換按鈕條（輸入框正下方） -->
-      <div class="mode-selector-bar" style="margin: 8px 0 12px;">
-        <button class="mode-tab active" data-mode="cangjie">倉頡</button>
-        <button class="mode-tab" data-mode="sucheng">速成</button>
-        <button class="mode-tab" data-mode="pinyin">拼音</button>
-      </div>
 
       <!-- 🌟 一次過顯示所有編碼的速查 Box -->
       <div id="allCodesBox" class="all-codes-box">
