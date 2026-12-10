@@ -48,7 +48,7 @@
       <textarea id="textInput" class="text-input-box" placeholder="在此輸入...."></textarea>
 
       <!-- 🌟 輸入法切換按鈕條（輸入框正下方） -->
-      <div class="mode-selector-bar" style="margin: 12px 0 16px;">
+      <div class="mode-selector-bar" style="margin: 8px 0 12px;">
         <button class="mode-tab active" data-mode="cangjie">倉頡</button>
         <button class="mode-tab" data-mode="sucheng">速成</button>
         <button class="mode-tab" data-mode="pinyin">拼音</button>
@@ -61,13 +61,14 @@
             <span id="allCodesTitleText">⚡ 倉頡</span>
             <span id="allCodesSummary" class="all-codes-summary"></span>
           </div>
-          <div class="all-codes-actions">
-            <button id="copyAllCodesBtn" class="mini-copy-btn" title="複製英文碼">📋 複製英文碼</button>
-          </div>
         </div>
 
         <!-- 純文字一行流（純英文碼） -->
         <div id="allCodesPureText" class="all-codes-pure-text"></div>
+
+        <div class="all-codes-actions-bottom">
+          <button id="copyAllCodesBtn" class="mini-copy-btn" title="複製英文碼">📋 複製英文碼</button>
+        </div>
       </div>
     </section>
 

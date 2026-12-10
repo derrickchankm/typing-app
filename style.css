@@ -108,16 +108,16 @@ header {
   background: transparent;
   border: 1px solid transparent;
   color: var(--text-muted);
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-size: 1rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .mode-tab:hover {
@@ -308,7 +308,7 @@ header {
   color: var(--text-main);
   font-size: 1.1rem;
   resize: vertical;
-  min-height: 280px;
+  min-height: 180px;
   outline: none;
   transition: border-color 0.2s;
 }
@@ -358,6 +358,31 @@ header {
 .all-codes-actions {
   display: flex;
   gap: 8px;
+}
+
+.all-codes-actions-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.all-codes-actions-bottom .mini-copy-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.all-codes-actions-bottom .mini-copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
 }
 
 /* 🌟 直接切換顯示模式按鈕 */

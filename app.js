@@ -495,7 +495,7 @@ function renderAllCodesBox() {
 
   const accentColor = state.inputMode === 'sucheng' ? '#c084fc' : state.inputMode === 'pinyin' ? '#34d399' : 'var(--accent)';
 
-  allCodesPureText.innerHTML = `<strong>英文碼：</strong> <span style="color:${accentColor};font-weight:700;font-size:1.18rem;letter-spacing:1px;">${pureCodeList.join(' ')}</span>`;
+  allCodesPureText.innerHTML = `<span style="color:${accentColor};font-weight:700;font-size:1.18rem;letter-spacing:1px;">${pureCodeList.join(' ')}</span>`;
 }
 
 // Breakdown List Rendering (Section 3)
