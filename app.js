@@ -482,7 +482,7 @@ function renderAllCodesBox() {
   }
 
   if (allCodesSummary) {
-    allCodesSummary.textContent = `（共 ${chineseItems.length} 個字 • ${modeDisplayTitle}模式）`;
+    allCodesSummary.textContent = `（共 ${chineseItems.length} 個字）`;
   }
 
   const pureCodeList = [];
@@ -692,6 +692,16 @@ document.querySelectorAll('.chip').forEach(chip => {
 textInput.addEventListener('input', () => {
   loadSentence(textInput.value);
 });
+
+// Clear Input Button
+const clearInputBtn = document.getElementById('clearInputBtn');
+if (clearInputBtn) {
+  clearInputBtn.addEventListener('click', () => {
+    textInput.value = '';
+    loadSentence('');
+    textInput.focus();
+  });
+}
 
 // Sound Toggle
 if (soundToggleBtn) {
