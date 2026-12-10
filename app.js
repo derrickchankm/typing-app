@@ -446,105 +446,33 @@ function handleKeyPress(inputKey) {
 }
 
 // 🌟 Render All Codes Box (速查 Box)
+// 🌟 一次過顯示倉頡純英文碼
 function renderAllCodesBox() {
-  if (!allCodesList) return;
-  allCodesList.innerHTML = '';
+  if (!allCodesPureText) return;
 
   const chineseItems = state.items.filter(it => it.isChinese);
   if (chineseItems.length === 0) {
     if (allCodesSummary) allCodesSummary.textContent = '';
-    allCodesList.innerHTML = '<div class="all-codes-empty">請在上方輸入框輸入或講出中文字，此處將一次過列出編碼。</div>';
-    if (allCodesPureText) allCodesPureText.innerHTML = '<strong>純英文碼：</strong> <span style="color:var(--text-muted);">(尚無資料)</span>';
+    allCodesPureText.innerHTML = '<span style="color:var(--text-muted);">請在上方輸入框輸入或講出中文字，此處將顯示倉頡純英文碼。</span>';
     return;
   }
 
   if (allCodesTitleText) {
-    if (state.inputMode === 'sucheng') {
-      allCodesTitleText.textContent = '⚡ 速成全碼即時速查';
-    } else if (state.inputMode === 'pinyin') {
-      allCodesTitleText.textContent = '⚡ 漢語拼音即時速查';
-    } else {
-      allCodesTitleText.textContent = '⚡ 倉頡全碼即時速查';
-    }
+    allCodesTitleText.textContent = '⚡ 倉頡全碼即時速查';
   }
 
-  const modeName = state.inputMode === 'sucheng' ? '速成' : state.inputMode === 'pinyin' ? '拼音' : '倉頡';
   if (allCodesSummary) {
-    allCodesSummary.textContent = `（共 ${chineseItems.length} 個字 • ${modeName}模式）`;
+    allCodesSummary.textContent = `（共 ${chineseItems.length} 個字）`;
   }
 
-  // 1. Comparison Mode View
-  if (state.isCompareView) {
-    chineseItems.forEach(item => {
-      const cmpCard = document.createElement('div');
-      cmpCard.className = 'code-pill-compare';
-      cmpCard.innerHTML = `
-        <div class="cmp-char">${item.char}</div>
-        <div class="cmp-row">
-          <span class="cmp-tag">倉頡:</span>
-          <span class="cmp-val" style="color:var(--accent);">${item.cangjie.code ? item.cangjie.code.toUpperCase() : '-'}</span>
-        </div>
-        <div class="cmp-row">
-          <span class="cmp-tag">速成:</span>
-          <span class="cmp-val" style="color:#c084fc;">${item.sucheng.code ? item.sucheng.code.toUpperCase() : '-'}</span>
-        </div>
-        <div class="cmp-row">
-          <span class="cmp-tag">拼音:</span>
-          <span class="cmp-val" style="color:#34d399;">${item.pinyin.code ? `${item.pinyin.code} (${item.pinyin.tone})` : '-'}</span>
-        </div>
-      `;
-      allCodesList.appendChild(cmpCard);
-    });
-
-    const pureCodes = chineseItems.map(it => {
-      const active = getActiveCodeInfo(it);
-      return active.code ? active.code.toUpperCase() : '';
-    }).filter(Boolean);
-
-    if (allCodesPureText) {
-      allCodesPureText.innerHTML = `<strong>${modeName}純英文碼：</strong> ${pureCodes.join(' ')}`;
-    }
-    return;
-  }
-
-  // 2. Standard Mode View
   const pureCodeList = [];
   chineseItems.forEach(item => {
     const activeInfo = getActiveCodeInfo(item);
     if (!activeInfo.code) return;
-
-    const displayCode = state.inputMode === 'pinyin' ? activeInfo.code.toLowerCase() : activeInfo.code.toUpperCase();
-    pureCodeList.push(displayCode);
-
-    const pill = document.createElement('div');
-    pill.className = `code-pill pill-${state.inputMode}`;
-
-    if (state.inputMode === 'pinyin') {
-      // 🌟 純拼音字母，不顯示聲調與拼音註解
-      pill.innerHTML = `
-        <span class="pill-char">${item.char}</span>
-        <span class="pill-code">${displayCode}</span>
-      `;
-    } else if (state.inputMode === 'sucheng') {
-      pill.innerHTML = `
-        <span class="pill-char">${item.char}</span>
-        <span class="pill-code">${displayCode}</span>
-        <span class="pill-radicals">(${activeInfo.radicals} 首尾碼)</span>
-      `;
-    } else {
-      pill.innerHTML = `
-        <span class="pill-char">${item.char}</span>
-        <span class="pill-code">${displayCode}</span>
-        <span class="pill-radicals">(${activeInfo.radicals})</span>
-      `;
-    }
-
-    allCodesList.appendChild(pill);
+    pureCodeList.push(activeInfo.code.toUpperCase());
   });
 
-  if (allCodesPureText) {
-    allCodesPureText.innerHTML = `<strong>${modeName}純英文碼：</strong> <span style="color:var(--accent);font-weight:700;">${pureCodeList.join(' ')}</span>`;
-  }
+  allCodesPureText.innerHTML = `<strong>倉頡純英文碼：</strong> <span style="color:var(--accent);font-weight:700;font-size:1.18rem;letter-spacing:1px;">${pureCodeList.join(' ')}</span>`;
 }
 
 // Breakdown List Rendering (Section 3)
@@ -760,7 +688,7 @@ if (copyAllCodesBtn) {
     if (chineseItems.length === 0) return;
     const codes = chineseItems.map(it => {
       const active = getActiveCodeInfo(it);
-      return state.inputMode === 'pinyin' ? active.code.toLowerCase() : active.code.toUpperCase();
+      return active.code ? active.code.toUpperCase() : '';
     }).filter(Boolean).join(' ');
 
     navigator.clipboard.writeText(codes).then(() => {
@@ -776,15 +704,10 @@ if (copyAllFullBtn) {
     const chineseItems = state.items.filter(it => it.isChinese);
     if (chineseItems.length === 0) return;
 
-    let fullText = '';
-    if (state.inputMode === 'pinyin') {
-      fullText = chineseItems.map(it => `${it.char}[${it.pinyin.code}]`).join(' ');
-    } else {
-      fullText = chineseItems.map(it => {
-        const active = getActiveCodeInfo(it);
-        return `${it.char}[${active.displayCode}/${active.radicals}]`;
-      }).join(' ');
-    }
+    const fullText = chineseItems.map(it => {
+      const active = getActiveCodeInfo(it);
+      return `${it.char}[${active.displayCode}/${active.radicals}]`;
+    }).join(' ');
 
     navigator.clipboard.writeText(fullText).then(() => {
       copyAllFullBtn.textContent = '✅ 已複製字與碼！';

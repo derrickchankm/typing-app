@@ -24,28 +24,15 @@
         <div class="logo-icon">字</div>
         <div class="brand-text">
           <h1>中文打字助手 (Typing Master)</h1>
-          <p>零基礎學打字 • 倉頡 / 速成 雙模式 • 語音/文字查碼速查</p>
+          <p>零基礎學打字 • 倉頡查碼速查</p>
         </div>
       </div>
       <div class="header-controls">
-        <button id="cjVersionToggle" class="toggle-btn" title="切換倉頡/速成版本">📚 倉頡三代 (Windows)</button>
+        <button id="cjVersionToggle" class="toggle-btn" title="切換倉頡版本">📚 倉頡三代 (Windows)</button>
         <button id="soundToggle" class="toggle-btn active" title="開關打字音效">🔊 音效: 開</button>
         <button id="openGuideBtn" class="toggle-btn" title="查看24倉頡字根表">❓ 倉頡字根表</button>
       </div>
     </header>
-
-    <!-- 🌟 主輸入法切換 Tab Bar -->
-    <div class="mode-selector-bar">
-      <button class="mode-tab active" data-mode="cangjie">
-        <span class="mode-icon">🏛️</span> 倉頡全碼
-      </button>
-      <button class="mode-tab" data-mode="sucheng">
-        <span class="mode-icon">⚡</span> 速成 (首尾碼)
-      </button>
-      <button class="mode-tab" data-mode="pinyin">
-        <span class="mode-icon">🔤</span> 漢語拼音
-      </button>
-    </div>
 
     <!-- Step 1: Input Section -->
     <section class="card">
@@ -69,7 +56,7 @@
       <div id="allCodesBox" class="all-codes-box">
         <div class="all-codes-header">
           <div class="all-codes-title">
-            <span id="allCodesTitleText">⚡ 輸入法全碼即時速查</span>
+            <span id="allCodesTitleText">⚡ 倉頡全碼即時速查</span>
             <span id="allCodesSummary" class="all-codes-summary"></span>
           </div>
           <div class="all-codes-actions">
@@ -78,16 +65,7 @@
           </div>
         </div>
 
-        <!-- 🌟 直接切換顯示模式：倉頡 / 速成 / 漢語拼音 -->
-        <div class="all-codes-methods-bar">
-          <button class="method-sub-btn active" data-method="cangjie">🏛️ 倉頡全碼</button>
-          <button class="method-sub-btn" data-method="sucheng">⚡ 速成 (首尾碼)</button>
-          <button class="method-sub-btn" data-method="pinyin">🔤 漢語拼音</button>
-        </div>
-
-        <!-- 圖像化字形與字根膠囊列表 -->
-        <div id="allCodesList" class="all-codes-list"></div>
-        <!-- 純文字一行流（方便一次過睇晒、複製） -->
+        <!-- 純文字一行流（純英文碼） -->
         <div id="allCodesPureText" class="all-codes-pure-text"></div>
       </div>
     </section>
