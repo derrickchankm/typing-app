@@ -454,7 +454,7 @@ function renderAllCodesBox() {
 
   if (chineseItems.length === 0) {
     if (allCodesSummary) allCodesSummary.textContent = '';
-    allCodesPureText.innerHTML = `<span style="color:var(--text-muted);">請在上方輸入框輸入或講出中文字，此處將顯示${modeName}純英文碼。</span>`;
+    allCodesPureText.innerHTML = `<span style="color:var(--text-muted);">請在上方輸入框輸入中文字，此處將顯示英文碼。</span>`;
     return;
   }
 
@@ -476,7 +476,7 @@ function renderAllCodesBox() {
 
   const accentColor = state.inputMode === 'sucheng' ? '#c084fc' : state.inputMode === 'pinyin' ? '#34d399' : 'var(--accent)';
 
-  allCodesPureText.innerHTML = `<strong>${modeName}純英文碼：</strong> <span style="color:${accentColor};font-weight:700;font-size:1.18rem;letter-spacing:1px;">${pureCodeList.join(' ')}</span>`;
+  allCodesPureText.innerHTML = `<strong>英文碼：</strong> <span style="color:${accentColor};font-weight:700;font-size:1.18rem;letter-spacing:1px;">${pureCodeList.join(' ')}</span>`;
 }
 
 // Breakdown List Rendering (Section 3)
@@ -557,7 +557,7 @@ function setupSpeechRecognition() {
   recognition.onstart = () => {
     state.isVoiceRecording = true;
     voiceBtn.classList.add('recording');
-    voiceBtn.innerHTML = `<span>🛑</span> 正在聆聽中... (請講話)`;
+    voiceBtn.innerHTML = `<span>🛑</span>`;
   };
 
   recognition.onresult = (event) => {
@@ -593,7 +593,7 @@ function setupSpeechRecognition() {
 function stopRecording() {
   state.isVoiceRecording = false;
   voiceBtn.classList.remove('recording');
-  voiceBtn.innerHTML = `<span>🎙️</span> 語音輸入 (講中文)`;
+  voiceBtn.innerHTML = `<span>🎙️</span>`;
 }
 
 // 🌟 Unified Mode Switcher (同步頂部 Tabs 與速查 Box 按鈕)
@@ -697,8 +697,8 @@ if (copyAllCodesBtn) {
     }).filter(Boolean).join(' ');
 
     navigator.clipboard.writeText(codes).then(() => {
-      copyAllCodesBtn.textContent = '✅ 已複製純英文碼！';
-      setTimeout(() => copyAllCodesBtn.textContent = '📋 複製純英文碼', 1500);
+      copyAllCodesBtn.textContent = '✅ 已複製英文碼！';
+      setTimeout(() => copyAllCodesBtn.textContent = '📋 複製英文碼', 1500);
     });
   });
 }

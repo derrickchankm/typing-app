@@ -37,20 +37,19 @@
     <!-- Step 1: Input Section -->
     <section class="card">
       <div class="card-title">
-        <span>1. 講出或輸入你想打的中文字句</span>
-      </div>
-      
-      <div class="input-controls">
-        <button id="voiceBtn" class="voice-btn">
-          <span>🎙️</span> 語音輸入 (講中文)
-        </button>
-        <select id="voiceLang" class="lang-select" title="選擇語音識別語言">
-          <option value="zh-HK" selected>粵語 (廣東話)</option>
-          <option value="zh-TW">國語 (普通話/台灣)</option>
-        </select>
+        <span>1. 輸入你想打的中文字句</span>
+        <div class="title-voice-controls">
+          <button id="voiceBtn" class="voice-btn-mini" title="語音輸入 (講中文)">
+            <span>🎙️</span>
+          </button>
+          <select id="voiceLang" class="lang-select-mini" title="選擇語音識別語言">
+            <option value="zh-HK" selected>粵語 (廣東話)</option>
+            <option value="zh-TW">國語 (普通話)</option>
+          </select>
+        </div>
       </div>
 
-      <textarea id="textInput" class="text-input-box" placeholder="講嘢或者直接喺度貼上一大串中文字（例如：你好、食咗飯未、天下為公）..."></textarea>
+      <textarea id="textInput" class="text-input-box" placeholder="在此輸入或貼上中文字句（例如：你好、食咗飯未、天下為公）..."></textarea>
 
       <!-- 🌟 輸入法切換按鈕條（輸入框正下方） -->
       <div class="mode-selector-bar" style="margin: 12px 0 16px;">
@@ -67,7 +66,7 @@
             <span id="allCodesSummary" class="all-codes-summary"></span>
           </div>
           <div class="all-codes-actions">
-            <button id="copyAllCodesBtn" class="mini-copy-btn" title="複製所有純英文按鍵碼">📋 複製純英文碼</button>
+            <button id="copyAllCodesBtn" class="mini-copy-btn" title="複製英文碼">📋 複製英文碼</button>
           </div>
         </div>
 

@@ -187,6 +187,50 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.title-voice-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.voice-btn-mini {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.voice-btn-mini:hover {
+  transform: translateY(-1px);
+}
+
+.voice-btn-mini.recording {
+  animation: pulse-red 1.5s infinite;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+.lang-select-mini {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  outline: none;
+  cursor: pointer;
 }
 
 /* Input Area */
