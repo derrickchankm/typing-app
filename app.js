@@ -35,10 +35,26 @@ const KEYBOARD_LAYOUT = [
   ['z', 'x', 'c', 'v', 'b', 'n', 'm']
 ];
 
+// Detect Device OS for Cangjie Default (iOS/macOS -> cj5, Windows/Android -> cj3)
+function detectDefaultCjVersion() {
+  try {
+    const saved = localStorage.getItem('cj_version_pref');
+    if (saved === 'cj3' || saved === 'cj5') {
+      return saved;
+    }
+    const ua = navigator.userAgent || '';
+    const isApple = /iPhone|iPad|iPod|Macintosh/i.test(ua) || 
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return isApple ? 'cj5' : 'cj3';
+  } catch (e) {
+    return 'cj3';
+  }
+}
+
 // App State
 const state = {
   inputMode: 'cangjie', // 'cangjie' | 'sucheng'
-  cjVersion: 'cj3',     // 'cj3' | 'cj5'
+  cjVersion: detectDefaultCjVersion(),     // 'cj3' | 'cj5'
   soundEnabled: true,
   isCompareView: false,
   items: [],            // parsed items
@@ -672,12 +688,23 @@ if (soundToggleBtn) {
   });
 }
 
+function updateCjVersionUI() {
+  if (cjVersionToggle) {
+    cjVersionToggle.innerHTML = state.cjVersion === 'cj3' ? '📚 倉頡三代 (Windows)' : '🍎 倉頡五代 (Mac/iOS)';
+  }
+}
+
 // Cangjie Version Toggle
-cjVersionToggle.addEventListener('click', () => {
-  state.cjVersion = state.cjVersion === 'cj3' ? 'cj5' : 'cj3';
-  cjVersionToggle.innerHTML = state.cjVersion === 'cj3' ? '📚 倉頡三代 (Windows)' : '🍎 倉頡五代 (Mac/iOS)';
-  loadSentence(textInput.value || '');
-});
+if (cjVersionToggle) {
+  cjVersionToggle.addEventListener('click', () => {
+    state.cjVersion = state.cjVersion === 'cj3' ? 'cj5' : 'cj3';
+    try {
+      localStorage.setItem('cj_version_pref', state.cjVersion);
+    } catch (e) {}
+    updateCjVersionUI();
+    loadSentence(textInput.value || '');
+  });
+}
 
 // Copy Typed Output
 copyTypedBtn.addEventListener('click', () => {
@@ -771,6 +798,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 // Initial Setup
+updateCjVersionUI();
 switchInputMode('cangjie', false);
 setupSpeechRecognition();
 
