@@ -470,9 +470,11 @@ function renderAllCodesBox() {
   const modeDisplayTitle = state.inputMode === 'cangjie'
     ? (state.cjVersion === 'cj5' ? '倉頡 (五代)' : '倉頡 (三代)')
     : modeName;
+  const accentColor = state.inputMode === 'sucheng' ? '#c084fc' : state.inputMode === 'pinyin' ? '#34d399' : '#38bdf8';
 
   if (allCodesTitleText) {
     allCodesTitleText.textContent = `⚡ ${modeDisplayTitle}`;
+    allCodesTitleText.style.color = accentColor;
   }
 
   if (chineseItems.length === 0) {
@@ -492,8 +494,6 @@ function renderAllCodesBox() {
     const codeVal = state.inputMode === 'pinyin' ? activeInfo.code.toLowerCase() : activeInfo.code.toUpperCase();
     pureCodeList.push(codeVal);
   });
-
-  const accentColor = state.inputMode === 'sucheng' ? '#c084fc' : state.inputMode === 'pinyin' ? '#34d399' : 'var(--accent)';
 
   allCodesPureText.innerHTML = `<span style="color:${accentColor};font-weight:700;font-size:1.18rem;letter-spacing:1px;">${pureCodeList.join(' ')}</span>`;
 }
@@ -627,8 +627,10 @@ function switchInputMode(mode, isCompare = false) {
   const modeDisplayTitle = state.inputMode === 'cangjie'
     ? (state.cjVersion === 'cj5' ? '倉頡 (五代)' : '倉頡 (三代)')
     : modeName;
+  const accentColor = state.inputMode === 'sucheng' ? '#c084fc' : state.inputMode === 'pinyin' ? '#34d399' : '#38bdf8';
   if (allCodesTitleText) {
     allCodesTitleText.textContent = `⚡ ${modeDisplayTitle}`;
+    allCodesTitleText.style.color = accentColor;
   }
 
   // Sync top tabs
