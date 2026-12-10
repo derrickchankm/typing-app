@@ -52,6 +52,19 @@
 
       <textarea id="textInput" class="text-input-box" placeholder="講嘢或者直接喺度貼上一大串中文字（例如：你好、食咗飯未、天下為公）..."></textarea>
 
+      <!-- 🌟 輸入法切換按鈕條（輸入框正下方） -->
+      <div class="mode-selector-bar" style="margin: 12px 0 16px;">
+        <button class="mode-tab active" data-mode="cangjie">
+          <span class="mode-icon">🏛️</span> 倉頡全碼
+        </button>
+        <button class="mode-tab" data-mode="sucheng">
+          <span class="mode-icon">⚡</span> 速成 (首尾碼)
+        </button>
+        <button class="mode-tab" data-mode="pinyin">
+          <span class="mode-icon">🔤</span> 漢語拼音
+        </button>
+      </div>
+
       <!-- 🌟 一次過顯示所有編碼的速查 Box -->
       <div id="allCodesBox" class="all-codes-box">
         <div class="all-codes-header">

@@ -445,34 +445,38 @@ function handleKeyPress(inputKey) {
   }
 }
 
-// 🌟 Render All Codes Box (速查 Box)
-// 🌟 一次過顯示倉頡純英文碼
+// 🌟 Render All Codes Box (速查 Box - 一行流純英文按鍵碼)
 function renderAllCodesBox() {
   if (!allCodesPureText) return;
 
   const chineseItems = state.items.filter(it => it.isChinese);
+  const modeName = state.inputMode === 'sucheng' ? '速成' : state.inputMode === 'pinyin' ? '漢語拼音' : '倉頡';
+
   if (chineseItems.length === 0) {
     if (allCodesSummary) allCodesSummary.textContent = '';
-    allCodesPureText.innerHTML = '<span style="color:var(--text-muted);">請在上方輸入框輸入或講出中文字，此處將顯示倉頡純英文碼。</span>';
+    allCodesPureText.innerHTML = `<span style="color:var(--text-muted);">請在上方輸入框輸入或講出中文字，此處將顯示${modeName}純英文碼。</span>`;
     return;
   }
 
   if (allCodesTitleText) {
-    allCodesTitleText.textContent = '⚡ 倉頡全碼即時速查';
+    allCodesTitleText.textContent = `⚡ ${modeName}即時速查`;
   }
 
   if (allCodesSummary) {
-    allCodesSummary.textContent = `（共 ${chineseItems.length} 個字）`;
+    allCodesSummary.textContent = `（共 ${chineseItems.length} 個字 • ${modeName}模式）`;
   }
 
   const pureCodeList = [];
   chineseItems.forEach(item => {
     const activeInfo = getActiveCodeInfo(item);
     if (!activeInfo.code) return;
-    pureCodeList.push(activeInfo.code.toUpperCase());
+    const codeVal = state.inputMode === 'pinyin' ? activeInfo.code.toLowerCase() : activeInfo.code.toUpperCase();
+    pureCodeList.push(codeVal);
   });
 
-  allCodesPureText.innerHTML = `<strong>倉頡純英文碼：</strong> <span style="color:var(--accent);font-weight:700;font-size:1.18rem;letter-spacing:1px;">${pureCodeList.join(' ')}</span>`;
+  const accentColor = state.inputMode === 'sucheng' ? '#c084fc' : state.inputMode === 'pinyin' ? '#34d399' : 'var(--accent)';
+
+  allCodesPureText.innerHTML = `<strong>${modeName}純英文碼：</strong> <span style="color:${accentColor};font-weight:700;font-size:1.18rem;letter-spacing:1px;">${pureCodeList.join(' ')}</span>`;
 }
 
 // Breakdown List Rendering (Section 3)
@@ -688,7 +692,8 @@ if (copyAllCodesBtn) {
     if (chineseItems.length === 0) return;
     const codes = chineseItems.map(it => {
       const active = getActiveCodeInfo(it);
-      return active.code ? active.code.toUpperCase() : '';
+      if (!active.code) return '';
+      return state.inputMode === 'pinyin' ? active.code.toLowerCase() : active.code.toUpperCase();
     }).filter(Boolean).join(' ');
 
     navigator.clipboard.writeText(codes).then(() => {
@@ -704,10 +709,15 @@ if (copyAllFullBtn) {
     const chineseItems = state.items.filter(it => it.isChinese);
     if (chineseItems.length === 0) return;
 
-    const fullText = chineseItems.map(it => {
-      const active = getActiveCodeInfo(it);
-      return `${it.char}[${active.displayCode}/${active.radicals}]`;
-    }).join(' ');
+    let fullText = '';
+    if (state.inputMode === 'pinyin') {
+      fullText = chineseItems.map(it => `${it.char}[${it.pinyin.code}]`).join(' ');
+    } else {
+      fullText = chineseItems.map(it => {
+        const active = getActiveCodeInfo(it);
+        return `${it.char}[${active.displayCode}/${active.radicals}]`;
+      }).join(' ');
+    }
 
     navigator.clipboard.writeText(fullText).then(() => {
       copyAllFullBtn.textContent = '✅ 已複製字與碼！';
