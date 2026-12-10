@@ -173,7 +173,7 @@ function getActiveCodeInfo(item) {
     return {
       code: item.pinyin.code,
       displayCode: item.pinyin.code,
-      radicals: item.pinyin.tone,
+      radicals: '', // 不顯示聲調符號
       hintTitle: '拼音'
     };
   } else {
@@ -461,12 +461,14 @@ function renderAllCodesBox() {
   if (allCodesTitleText) {
     if (state.inputMode === 'sucheng') {
       allCodesTitleText.textContent = '⚡ 速成全碼即時速查';
+    } else if (state.inputMode === 'pinyin') {
+      allCodesTitleText.textContent = '⚡ 漢語拼音即時速查';
     } else {
       allCodesTitleText.textContent = '⚡ 倉頡全碼即時速查';
     }
   }
 
-  const modeName = state.inputMode === 'sucheng' ? '速成' : '倉頡';
+  const modeName = state.inputMode === 'sucheng' ? '速成' : state.inputMode === 'pinyin' ? '拼音' : '倉頡';
   if (allCodesSummary) {
     allCodesSummary.textContent = `（共 ${chineseItems.length} 個字 • ${modeName}模式）`;
   }
@@ -511,28 +513,28 @@ function renderAllCodesBox() {
     const activeInfo = getActiveCodeInfo(item);
     if (!activeInfo.code) return;
 
-    const upperCode = activeInfo.code.toUpperCase();
-    pureCodeList.push(upperCode);
+    const displayCode = state.inputMode === 'pinyin' ? activeInfo.code.toLowerCase() : activeInfo.code.toUpperCase();
+    pureCodeList.push(displayCode);
 
     const pill = document.createElement('div');
     pill.className = `code-pill pill-${state.inputMode}`;
 
     if (state.inputMode === 'pinyin') {
+      // 🌟 純拼音字母，不顯示聲調與拼音註解
       pill.innerHTML = `
         <span class="pill-char">${item.char}</span>
-        <span class="pill-code">${activeInfo.code}</span>
-        <span class="pill-radicals">(${activeInfo.radicals})</span>
+        <span class="pill-code">${displayCode}</span>
       `;
     } else if (state.inputMode === 'sucheng') {
       pill.innerHTML = `
         <span class="pill-char">${item.char}</span>
-        <span class="pill-code">${upperCode}</span>
+        <span class="pill-code">${displayCode}</span>
         <span class="pill-radicals">(${activeInfo.radicals} 首尾碼)</span>
       `;
     } else {
       pill.innerHTML = `
         <span class="pill-char">${item.char}</span>
-        <span class="pill-code">${upperCode}</span>
+        <span class="pill-code">${displayCode}</span>
         <span class="pill-radicals">(${activeInfo.radicals})</span>
       `;
     }
@@ -758,7 +760,7 @@ if (copyAllCodesBtn) {
     if (chineseItems.length === 0) return;
     const codes = chineseItems.map(it => {
       const active = getActiveCodeInfo(it);
-      return active.code.toUpperCase();
+      return state.inputMode === 'pinyin' ? active.code.toLowerCase() : active.code.toUpperCase();
     }).filter(Boolean).join(' ');
 
     navigator.clipboard.writeText(codes).then(() => {
@@ -775,10 +777,8 @@ if (copyAllFullBtn) {
     if (chineseItems.length === 0) return;
 
     let fullText = '';
-    if (state.isCompareView) {
-      fullText = chineseItems.map(it => 
-        `${it.char} [倉頡:${it.cangjie.code.toUpperCase()}/${it.cangjie.radicals} 速成:${it.sucheng.code.toUpperCase()} 拼音:${it.pinyin.code}]`
-      ).join('\n');
+    if (state.inputMode === 'pinyin') {
+      fullText = chineseItems.map(it => `${it.char}[${it.pinyin.code}]`).join(' ');
     } else {
       fullText = chineseItems.map(it => {
         const active = getActiveCodeInfo(it);
