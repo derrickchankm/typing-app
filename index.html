@@ -29,27 +29,22 @@
       </div>
       <div class="header-controls">
         <button id="cjVersionToggle" class="toggle-btn" title="切換倉頡版本">📚 倉頡三代 (Windows)</button>
-        <button id="soundToggle" class="toggle-btn active" title="開關打字音效">🔊 音效: 開</button>
-        <button id="openGuideBtn" class="toggle-btn" title="查看24倉頡字根表">❓ 倉頡字根表</button>
       </div>
     </header>
 
     <!-- Step 1: Input Section -->
     <section class="card">
       <div class="card-title">
-        <span>1. 輸入你想打的中文字句</span>
+        <span>1. 輸入你的中文字句</span>
         <div class="title-voice-controls">
-          <button id="voiceBtn" class="voice-btn-mini" title="語音輸入 (講中文)">
-            <span>🎙️</span>
-          </button>
-          <select id="voiceLang" class="lang-select-mini" title="選擇語音識別語言">
-            <option value="zh-HK" selected>粵語 (廣東話)</option>
-            <option value="zh-TW">國語 (普通話)</option>
+          <select id="voiceLang" class="lang-select-mini" title="選擇語言">
+            <option value="zh-HK" selected>粵語</option>
+            <option value="zh-TW">國語</option>
           </select>
         </div>
       </div>
 
-      <textarea id="textInput" class="text-input-box" placeholder="在此輸入或貼上中文字句（例如：你好、食咗飯未、天下為公）..."></textarea>
+      <textarea id="textInput" class="text-input-box" placeholder="在此輸入...."></textarea>
 
       <!-- 🌟 輸入法切換按鈕條（輸入框正下方） -->
       <div class="mode-selector-bar" style="margin: 12px 0 16px;">

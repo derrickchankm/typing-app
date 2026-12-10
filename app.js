@@ -541,6 +541,7 @@ function highlightBreakdownCurrent() {
 // Speech Recognition
 let recognition = null;
 function setupSpeechRecognition() {
+  if (!voiceBtn) return;
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
     voiceBtn.title = '你的瀏覽器暫時未支援語音識別 API，請用 Chrome / Edge 或手動輸入文字。';
@@ -663,17 +664,19 @@ textInput.addEventListener('input', () => {
 });
 
 // Sound Toggle
-soundToggleBtn.addEventListener('click', () => {
-  state.soundEnabled = !state.soundEnabled;
-  soundToggleBtn.innerHTML = state.soundEnabled ? '🔊 音效: 開' : '🔇 音效: 關';
-  soundToggleBtn.classList.toggle('active', state.soundEnabled);
-});
+if (soundToggleBtn) {
+  soundToggleBtn.addEventListener('click', () => {
+    state.soundEnabled = !state.soundEnabled;
+    soundToggleBtn.innerHTML = state.soundEnabled ? '🔊 音效: 開' : '🔇 音效: 關';
+    soundToggleBtn.classList.toggle('active', state.soundEnabled);
+  });
+}
 
 // Cangjie Version Toggle
 cjVersionToggle.addEventListener('click', () => {
   state.cjVersion = state.cjVersion === 'cj3' ? 'cj5' : 'cj3';
   cjVersionToggle.innerHTML = state.cjVersion === 'cj3' ? '📚 倉頡三代 (Windows)' : '🍎 倉頡五代 (Mac/iOS)';
-  loadSentence(textInput.value || '你好世界');
+  loadSentence(textInput.value || '');
 });
 
 // Copy Typed Output
@@ -741,11 +744,17 @@ if (togglePracticeBtn) {
 }
 
 // Guide Modal
-openGuideBtn.addEventListener('click', () => guideModal.classList.add('open'));
-closeGuideBtn.addEventListener('click', () => guideModal.classList.remove('open'));
-guideModal.addEventListener('click', (e) => {
-  if (e.target === guideModal) guideModal.classList.remove('open');
-});
+if (openGuideBtn) {
+  openGuideBtn.addEventListener('click', () => guideModal.classList.add('open'));
+}
+if (closeGuideBtn) {
+  closeGuideBtn.addEventListener('click', () => guideModal.classList.remove('open'));
+}
+if (guideModal) {
+  guideModal.addEventListener('click', (e) => {
+    if (e.target === guideModal) guideModal.classList.remove('open');
+  });
+}
 
 // Global Physical Keyboard Listener
 window.addEventListener('keydown', (e) => {
@@ -765,6 +774,6 @@ window.addEventListener('keydown', (e) => {
 switchInputMode('cangjie', false);
 setupSpeechRecognition();
 
-// Initial demo sentence
-textInput.value = '你好世界';
-loadSentence('你好世界');
+// Initial load (default empty to show placeholder "在此輸入....")
+textInput.value = '';
+loadSentence('');
