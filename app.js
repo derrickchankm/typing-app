@@ -487,15 +487,19 @@ function renderAllCodesBox() {
     allCodesSummary.textContent = `（共 ${chineseItems.length} 個字）`;
   }
 
-  const pureCodeList = [];
+  const CODE_COLORS = ['#38bdf8', '#fbbf24', '#34d399', '#f472b6'];
+  const codeHtmlList = [];
+  let colorIdx = 0;
   chineseItems.forEach(item => {
     const activeInfo = getActiveCodeInfo(item);
     if (!activeInfo.code) return;
     const codeVal = state.inputMode === 'pinyin' ? activeInfo.code.toLowerCase() : activeInfo.code.toUpperCase();
-    pureCodeList.push(codeVal);
+    const color = CODE_COLORS[colorIdx % CODE_COLORS.length];
+    colorIdx++;
+    codeHtmlList.push(`<span style="color:${color};font-weight:700;font-size:1.18rem;letter-spacing:1px;">${codeVal}</span>`);
   });
 
-  allCodesPureText.innerHTML = `<span style="color:${accentColor};font-weight:700;font-size:1.18rem;letter-spacing:1px;">${pureCodeList.join(' ')}</span>`;
+  allCodesPureText.innerHTML = codeHtmlList.join(' ');
 }
 
 // Breakdown List Rendering (Section 3)
