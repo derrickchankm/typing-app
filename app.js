@@ -487,7 +487,7 @@ function renderAllCodesBox() {
     allCodesSummary.textContent = `（共 ${chineseItems.length} 個字）`;
   }
 
-  const CODE_COLORS = ['#38bdf8', '#fbbf24', '#34d399', '#f472b6'];
+  const CODE_COLORS = [accentColor, '#fbbf24'];
   const codeHtmlList = [];
   let colorIdx = 0;
   chineseItems.forEach(item => {
